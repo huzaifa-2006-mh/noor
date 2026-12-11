@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="nbg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+    <filter id="nsh" x="80" y="60" width="1040" height="630" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#064E3B" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#nbg)"/>
+  <!-- Subtle Geometric Arches -->
+  <circle cx="150" cy="120" r="180" fill="#10B981" fill-opacity="0.06"/>
+  <circle cx="1060" cy="640" r="220" fill="#064E3B" fill-opacity="0.06"/>
+  <g filter="url(#nsh)">
+    <!-- Digital Interactive Classroom Card -->
+    <rect x="130" y="95" width="940" height="560" rx="28" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="3"/>
+    <!-- Top Window Bar -->
+    <rect x="130" y="95" width="940" height="64" rx="28" fill="#064E3B"/>
+    <rect x="130" y="130" width="940" height="29" fill="#064E3B"/>
+    <circle cx="176" cy="127" r="8" fill="#34D399"/>
+    <circle cx="204" cy="127" r="8" fill="#FBBF24"/>
+    <circle cx="232" cy="127" r="8" fill="#F8FAFC" fill-opacity="0.5"/>
+    <text x="600" y="134" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Live 1-on-1 Nazra Quran Interactive Classroom</text>
+    <!-- Left Open Quran Mushaf Screen -->
+    <rect x="170" y="195" width="530" height="420" rx="18" fill="#FFFDF7" stroke="#D1FAE5" stroke-width="2"/>
+    <rect x="200" y="220" width="470" height="52" rx="10" fill="#065F46"/>
+    <text x="435" y="253" text-anchor="middle" fill="#F6E27A" font-family="Georgia, serif" font-size="24">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</text>
+    <text x="435" y="330" text-anchor="middle" fill="#064E3B" font-family="Georgia, serif" font-size="28">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾</text>
+    <text x="435" y="388" text-anchor="middle" fill="#064E3B" font-family="Georgia, serif" font-size="28">الرَّحْمَنِ الرَّحِيمِ ﴿٣﴾</text>
+    <text x="435" y="446" text-anchor="middle" fill="#059669" font-family="Georgia, serif" font-size="28">مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾</text>
+    <text x="435" y="504" text-anchor="middle" fill="#064E3B" font-family="Georgia, serif" font-size="28">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾</text>
+    <rect x="210" y="545" width="450" height="42" rx="21" fill="#ECFDF5"/>
+    <text x="435" y="571" text-anchor="middle" fill="#047857" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Screen-Shared Highlighting • Real-Time Makharij Correction</text>
+    <!-- Right Progress & Teacher Panel -->
+    <rect x="730" y="195" width="300" height="200" rx="18" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+    <circle cx="880" cy="268" r="38" fill="#064E3B"/>
+    <text x="880" y="279" text-anchor="middle" fill="#F6E27A" font-family="Georgia, serif" font-size="26">ن</text>
+    <text x="880" y="334" text-anchor="middle" fill="#064E3B" font-family="system-ui, sans-serif" font-size="17" font-weight="700">Certified Female &amp; Male Tutors</text>
+    <text x="880" y="362" text-anchor="middle" fill="#047857" font-family="system-ui, sans-serif" font-size="14">Live Video &amp; Audio • 1-on-1</text>
+
+    <rect x="730" y="415" width="300" height="200" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+    <text x="760" y="454" fill="#064E3B" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Weekly Nazra Milestones</text>
+    <rect x="760" y="476" width="240" height="14" rx="7" fill="#E2E8F0"/>
+    <rect x="760" y="476" width="205" height="14" rx="7" fill="#059669"/>
+    <text x="760" y="514" fill="#475569" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Makharij Accuracy: 92%</text>
+    <rect x="760" y="534" width="240" height="14" rx="7" fill="#E2E8F0"/>
+    <rect x="760" y="534" width="180" height="14" rx="7" fill="#D4AF37"/>
+    <text x="760" y="572" fill="#475569" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Fluency &amp; Tajweed: Juz 12</text>
+  </g>
+</svg>

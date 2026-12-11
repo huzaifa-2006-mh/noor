@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECFDF5"/>
+    </linearGradient>
+    <filter id="sh4" x="90" y="100" width="620" height="600" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="10" dy="18" stdDeviation="16" flood-color="#064E3B" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg4)"/>
+  <g filter="url(#sh4)">
+    <!-- Back Book: Daily Duas -->
+    <rect x="370" y="140" width="275" height="420" rx="16" fill="#059669" stroke="#D4AF37" stroke-width="3"/>
+    <rect x="392" y="164" width="231" height="372" rx="10" fill="#FFFFFF"/>
+    <rect x="415" y="190" width="185" height="72" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
+    <text x="507" y="234" text-anchor="middle" fill="#065F46" font-family="system-ui, sans-serif" font-size="22" font-weight="800">KIDS DAILY DUAS</text>
+    <text x="507" y="330" text-anchor="middle" fill="#047857" font-family="Georgia, serif" font-size="26">رَبِّ زِدْنِي عِلْمًا</text>
+    <text x="507" y="370" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Illustrated Salah &amp; Adhkar</text>
+    <!-- Front Book: Noorani Qaida -->
+    <rect x="145" y="210" width="315" height="450" rx="16" fill="#FFFFFF" stroke="#065F46" stroke-width="4"/>
+    <rect x="165" y="230" width="275" height="120" rx="10" fill="#064E3B"/>
+    <text x="302" y="284" text-anchor="middle" fill="#F6E27A" font-family="Georgia, serif" font-size="30" font-weight="bold">القاعدة النورانية</text>
+    <text x="302" y="322" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="20" font-weight="800" letter-spacing="1">NOORANI QAIDA</text>
+    <!-- Arabic Alphabet Grid -->
+    <g fill="#ECFDF5" stroke="#10B981" stroke-width="2">
+      <rect x="180" y="375" width="70" height="70" rx="10"/>
+      <rect x="268" y="375" width="70" height="70" rx="10"/>
+      <rect x="356" y="375" width="70" height="70" rx="10"/>
+      <rect x="180" y="462" width="70" height="70" rx="10"/>
+      <rect x="268" y="462" width="70" height="70" rx="10"/>
+      <rect x="356" y="462" width="70" height="70" rx="10"/>
+    </g>
+    <g fill="#064E3B" font-family="Georgia, serif" font-size="36" text-anchor="middle">
+      <text x="215" y="423">ا</text>
+      <text x="303" y="423">ب</text>
+      <text x="391" y="423">ت</text>
+      <text x="215" y="510">ث</text>
+      <text x="303" y="510">ج</text>
+      <text x="391" y="510">ح</text>
+    </g>
+    <rect x="180" y="560" width="246" height="64" rx="10" fill="#FEF3C7" stroke="#D4AF37" stroke-width="2"/>
+    <text x="303" y="590" text-anchor="middle" fill="#064E3B" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Step-by-Step Makharij Guide</text>
+    <text x="303" y="612" text-anchor="middle" fill="#047857" font-family="system-ui, sans-serif" font-size="13">Official Academy Edition (Ages 4–12)</text>
+  </g>
+</svg>

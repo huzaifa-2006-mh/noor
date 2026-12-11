@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="qbg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECFDF5"/>
+    </linearGradient>
+    <filter id="qsh" x="100" y="70" width="1000" height="610" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#064E3B" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#qbg)"/>
+  <g filter="url(#qsh)">
+    <rect x="150" y="100" width="900" height="550" rx="24" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="3"/>
+    <rect x="190" y="140" width="820" height="80" rx="14" fill="#064E3B"/>
+    <text x="600" y="188" text-anchor="middle" fill="#F6E27A" font-family="system-ui, sans-serif" font-size="24" font-weight="800">Noorani Qaida &amp; Tajweed Articulation (Makharij)</text>
+    <!-- 4 Step Cards -->
+    <g>
+      <rect x="190" y="255" width="190" height="340" rx="16" fill="#F0FDF4" stroke="#6EE7B7" stroke-width="2"/>
+      <circle cx="285" cy="315" r="34" fill="#065F46"/>
+      <text x="285" y="328" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="30">أ ب</text>
+      <text x="285" y="388" text-anchor="middle" fill="#064E3B" font-family="system-ui, sans-serif" font-size="18" font-weight="800">Step 1</text>
+      <text x="285" y="418" text-anchor="middle" fill="#047857" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Arabic Letters</text>
+      <text x="285" y="446" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="13">&amp; Makharij Points</text>
+
+      <rect x="400" y="255" width="190" height="340" rx="16" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+      <circle cx="495" cy="315" r="34" fill="#047857"/>
+      <text x="495" y="328" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="28">بَ بِ بُ</text>
+      <text x="495" y="388" text-anchor="middle" fill="#064E3B" font-family="system-ui, sans-serif" font-size="18" font-weight="800">Step 2</text>
+      <text x="495" y="418" text-anchor="middle" fill="#047857" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Harakaat &amp; Joining</text>
+      <text x="495" y="446" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="13">Fatha, Kasra, Damma</text>
+
+      <rect x="610" y="255" width="190" height="340" rx="16" fill="#F0FDF4" stroke="#6EE7B7" stroke-width="2"/>
+      <circle cx="705" cy="315" r="34" fill="#059669"/>
+      <text x="705" y="328" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="28">قُلْ</text>
+      <text x="705" y="388" text-anchor="middle" fill="#064E3B" font-family="system-ui, sans-serif" font-size="18" font-weight="800">Step 3</text>
+      <text x="705" y="418" text-anchor="middle" fill="#047857" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Sukoon &amp; Madd</text>
+      <text x="705" y="446" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="13">Noon &amp; Meem Sakinah</text>
+
+      <rect x="820" y="255" width="190" height="340" rx="16" fill="#FFFBEB" stroke="#D4AF37" stroke-width="2"/>
+      <circle cx="915" cy="315" r="34" fill="#D4AF37"/>
+      <text x="915" y="328" text-anchor="middle" fill="#064E3B" font-family="Georgia, serif" font-size="26">اقْرَأْ</text>
+      <text x="915" y="388" text-anchor="middle" fill="#064E3B" font-family="system-ui, sans-serif" font-size="18" font-weight="800">Step 4</text>
+      <text x="915" y="418" text-anchor="middle" fill="#047857" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Fluent Nazra</text>
+      <text x="915" y="446" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="13">&amp; Hifz Readiness</text>
+    </g>
+  </g>
+</svg>

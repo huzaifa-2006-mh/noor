@@ -2,25 +2,42 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+  --emerald-deep: #044e3b;
+  --emerald-primary: #065f46;
+  --emerald-bright: #059669;
+  --mint-soft: #f5fbf8;
+  --gold-accent: #c89b3c;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-amiri), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+.islamic-pattern-bg {
+  background-color: #f4fbf7;
+  background-image: radial-gradient(rgba(4, 78, 59, 0.06) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(200, 155, 60, 0.08) 1.25px, #f4fbf7 1.25px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+.gold-divider {
+  height: 3px;
+  width: 64px;
+  background: linear-gradient(90deg, #065f46, #c89b3c, #065f46);
+  border-radius: 9999px;
 }
