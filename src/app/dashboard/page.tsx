@@ -24,7 +24,11 @@ export default async function DashboardPage() {
     redirect("/login");
   }
 
-  await ensureDbInitialized();
+  try {
+    await ensureDbInitialized();
+  } catch {
+    redirect("/login");
+  }
 
   const user = await queryOne<{
     id: number;

@@ -73,9 +73,10 @@ export async function POST(request: Request) {
     return response;
   } catch (error) {
     console.error("Login error:", error);
-    return NextResponse.json(
-      { error: "Unable to sign in right now. Please try again." },
-      { status: 500 }
-    );
+    const msg =
+      error instanceof Error && error.message.includes("DATABASE_URL")
+        ? "Database is not configured. Please contact the site administrator."
+        : "Unable to sign in right now. Please try again.";
+    return NextResponse.json({ error: msg }, { status: 500 });
   }
 }

@@ -4,16 +4,24 @@ import { query, queryOne } from "@/lib/db";
 import { ensureDbInitialized } from "@/lib/seed";
 
 export async function GET() {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  try {
+    const session = await getAdminSession();
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
 
-  await ensureDbInitialized();
-  const trials = await query(
-    `SELECT * FROM trial_bookings ORDER BY created_at DESC LIMIT 50`
-  );
-  return NextResponse.json({ trials });
+    await ensureDbInitialized();
+    const trials = await query(
+      `SELECT * FROM trial_bookings ORDER BY created_at DESC LIMIT 50`
+    );
+    return NextResponse.json({ trials });
+  } catch (error) {
+    console.error("GET /api/trials error:", error);
+    return NextResponse.json(
+      { error: "Failed to fetch trial bookings." },
+      { status: 500 }
+    );
+  }
 }
 
 export async function POST(request: Request) {
@@ -66,9 +74,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ trial }, { status: 201 });
   } catch (error) {
     console.error("POST /api/trials error:", error);
-    return NextResponse.json(
-      { error: "Could not submit trial booking." },
-      { status: 500 }
-    );
+    const msg =
+      error instanceof Error && error.message.includes("DATABASE_URL")
+        ? "Database is not configured. Please contact the site administrator."
+        : "Could not submit trial booking. Please try again.";
+    return NextResponse.json({ error: msg }, { status: 500 });
   }
 }

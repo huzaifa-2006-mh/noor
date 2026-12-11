@@ -15,19 +15,27 @@ export async function GET(
   _request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  await ensureDbInitialized();
-  const { id } = await context.params;
-  const product = await queryOne(
-    `SELECT p.*, c.name AS category_name, c.slug AS category_slug
-     FROM products p
-     LEFT JOIN categories c ON c.id = p.category_id
-     WHERE p.id = $1`,
-    [Number(id)]
-  );
-  if (!product) {
-    return NextResponse.json({ error: "Product not found" }, { status: 404 });
+  try {
+    await ensureDbInitialized();
+    const { id } = await context.params;
+    const product = await queryOne(
+      `SELECT p.*, c.name AS category_name, c.slug AS category_slug
+       FROM products p
+       LEFT JOIN categories c ON c.id = p.category_id
+       WHERE p.id = $1`,
+      [Number(id)]
+    );
+    if (!product) {
+      return NextResponse.json({ error: "Product not found" }, { status: 404 });
+    }
+    return NextResponse.json({ product });
+  } catch (error) {
+    console.error("GET /api/products/[id] error:", error);
+    return NextResponse.json(
+      { error: "Failed to fetch product." },
+      { status: 500 }
+    );
   }
-  return NextResponse.json({ product });
 }
 
 export async function PUT(

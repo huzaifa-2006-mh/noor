@@ -28,10 +28,7 @@ export async function getPageMetadata(
       [pageKey]
     );
     if (!row) {
-      return {
-        title: fallback.title,
-        description: fallback.description,
-      };
+      return { title: fallback.title, description: fallback.description };
     }
 
     return {
@@ -55,9 +52,6 @@ export async function getPageMetadata(
       },
     };
   } catch {
-    return {
-      title: fallback.title,
-      description: fallback.description,
-    };
+    return { title: fallback.title, description: fallback.description };
   }
 }

@@ -4,16 +4,24 @@ import { query, queryOne } from "@/lib/db";
 import { ensureDbInitialized } from "@/lib/seed";
 
 export async function GET() {
-  const session = await getAdminSession();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  try {
+    const session = await getAdminSession();
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
 
-  await ensureDbInitialized();
-  const orders = await query(
-    `SELECT * FROM product_orders ORDER BY created_at DESC LIMIT 50`
-  );
-  return NextResponse.json({ orders });
+    await ensureDbInitialized();
+    const orders = await query(
+      `SELECT * FROM product_orders ORDER BY created_at DESC LIMIT 50`
+    );
+    return NextResponse.json({ orders });
+  } catch (error) {
+    console.error("GET /api/orders error:", error);
+    return NextResponse.json(
+      { error: "Failed to fetch orders." },
+      { status: 500 }
+    );
+  }
 }
 
 export async function POST(request: Request) {
@@ -63,9 +71,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ order }, { status: 201 });
   } catch (error) {
     console.error("POST /api/orders error:", error);
-    return NextResponse.json(
-      { error: "Failed to place order." },
-      { status: 500 }
-    );
+    const msg =
+      error instanceof Error && error.message.includes("DATABASE_URL")
+        ? "Database is not configured. Please contact the site administrator."
+        : "Failed to place order. Please try again.";
+    return NextResponse.json({ error: msg }, { status: 500 });
   }
 }

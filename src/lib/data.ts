@@ -63,37 +63,45 @@ export interface PageSeoRow {
   updated_at: string;
 }
 
+const DEFAULT_SETTINGS: SiteSettingsRow = {
+  id: 1,
+  academy_name: "Noor Quran Academy",
+  tagline: "Illuminating Young Hearts with Hifz, Nazra & Ahadis",
+  email: "huzaifamm70@gmail.com",
+  phone: "+92 334 1271463",
+  whatsapp: "+92 334 1271463",
+  address: "Global Online Campus — Pakistan, UK, USA, Canada & Australia",
+  trial_cta_text: "Book 3-Day Free Trial",
+  footer_about:
+    "Noor Quran Academy provides structured one-on-one online Hifz-ul-Quran, Nazra Quran, Noorani Qaida, and Ahadis classes for children worldwide, alongside an authentic bookstore of Quran Pak and Hadith volumes.",
+  updated_at: new Date().toISOString(),
+};
+
 export async function getSiteSettings(): Promise<SiteSettingsRow> {
-  await ensureDbInitialized();
-  const row = await queryOne<SiteSettingsRow>(
-    `SELECT * FROM site_settings WHERE id = 1`
-  );
-  return (
-    row ?? {
-      id: 1,
-      academy_name: "Noor Quran Academy",
-      tagline: "Illuminating Young Hearts with Hifz, Nazra & Ahadis",
-      email: "huzaifamm70@gmail.com",
-      phone: "+92 334 1271463",
-      whatsapp: "+92 334 1271463",
-      address: "Global Online Campus — Pakistan, UK, USA, Canada & Australia",
-      trial_cta_text: "Book 3-Day Free Trial",
-      footer_about:
-        "Noor Quran Academy provides structured one-on-one online Hifz-ul-Quran, Nazra Quran, Noorani Qaida, and Ahadis classes for children worldwide, alongside an authentic bookstore of Quran Pak and Hadith volumes.",
-      updated_at: new Date().toISOString(),
-    }
-  );
+  try {
+    await ensureDbInitialized();
+    const row = await queryOne<SiteSettingsRow>(
+      `SELECT * FROM site_settings WHERE id = 1`
+    );
+    return row ?? DEFAULT_SETTINGS;
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
 }
 
 export async function getCategories(): Promise<CategoryRow[]> {
-  await ensureDbInitialized();
-  return query<CategoryRow>(
-    `SELECT c.*, COUNT(p.id)::int AS product_count
-     FROM categories c
-     LEFT JOIN products p ON p.category_id = c.id
-     GROUP BY c.id
-     ORDER BY c.sort_order ASC, c.id ASC`
-  );
+  try {
+    await ensureDbInitialized();
+    return query<CategoryRow>(
+      `SELECT c.*, COUNT(p.id)::int AS product_count
+       FROM categories c
+       LEFT JOIN products p ON p.category_id = c.id
+       GROUP BY c.id
+       ORDER BY c.sort_order ASC, c.id ASC`
+    );
+  } catch {
+    return [];
+  }
 }
 
 export async function getProducts(options?: {
@@ -101,53 +109,65 @@ export async function getProducts(options?: {
   search?: string;
   featuredOnly?: boolean;
 }): Promise<ProductRow[]> {
-  await ensureDbInitialized();
+  try {
+    await ensureDbInitialized();
 
-  const clauses: string[] = [];
-  const params: unknown[] = [];
+    const clauses: string[] = [];
+    const params: unknown[] = [];
 
-  if (options?.categorySlug && options.categorySlug !== "all") {
-    params.push(options.categorySlug);
-    clauses.push(`c.slug = $${params.length}`);
-  }
+    if (options?.categorySlug && options.categorySlug !== "all") {
+      params.push(options.categorySlug);
+      clauses.push(`c.slug = $${params.length}`);
+    }
 
-  if (options?.featuredOnly) {
-    clauses.push(`p.is_featured = TRUE`);
-  }
+    if (options?.featuredOnly) {
+      clauses.push(`p.is_featured = TRUE`);
+    }
 
-  if (options?.search && options.search.trim()) {
-    params.push(`%${options.search.trim()}%`);
-    clauses.push(
-      `(p.title ILIKE $${params.length} OR p.short_description ILIKE $${params.length} OR p.description ILIKE $${params.length})`
+    if (options?.search && options.search.trim()) {
+      params.push(`%${options.search.trim()}%`);
+      clauses.push(
+        `(p.title ILIKE $${params.length} OR p.short_description ILIKE $${params.length} OR p.description ILIKE $${params.length})`
+      );
+    }
+
+    const whereSql = clauses.length > 0 ? `WHERE ${clauses.join(" AND ")}` : "";
+
+    return query<ProductRow>(
+      `SELECT p.*, c.name AS category_name, c.slug AS category_slug
+       FROM products p
+       LEFT JOIN categories c ON c.id = p.category_id
+       ${whereSql}
+       ORDER BY p.is_featured DESC, p.created_at DESC, p.id DESC`,
+      params
     );
+  } catch {
+    return [];
   }
-
-  const whereSql = clauses.length > 0 ? `WHERE ${clauses.join(" AND ")}` : "";
-
-  return query<ProductRow>(
-    `SELECT p.*, c.name AS category_name, c.slug AS category_slug
-     FROM products p
-     LEFT JOIN categories c ON c.id = p.category_id
-     ${whereSql}
-     ORDER BY p.is_featured DESC, p.created_at DESC, p.id DESC`,
-    params
-  );
 }
 
 export async function getProductBySlug(
   slug: string
 ): Promise<ProductRow | null> {
-  await ensureDbInitialized();
-  return queryOne<ProductRow>(
-    `SELECT p.*, c.name AS category_name, c.slug AS category_slug
-     FROM products p
-     LEFT JOIN categories c ON c.id = p.category_id
-     WHERE p.slug = $1`,
-    [slug]
-  );
+  try {
+    await ensureDbInitialized();
+    return queryOne<ProductRow>(
+      `SELECT p.*, c.name AS category_name, c.slug AS category_slug
+       FROM products p
+       LEFT JOIN categories c ON c.id = p.category_id
+       WHERE p.slug = $1`,
+      [slug]
+    );
+  } catch {
+    return null;
+  }
 }
 
 export async function getAllPageSeo(): Promise<PageSeoRow[]> {
-  await ensureDbInitialized();
-  return query<PageSeoRow>(`SELECT * FROM page_seo ORDER BY id ASC`);
+  try {
+    await ensureDbInitialized();
+    return query<PageSeoRow>(`SELECT * FROM page_seo ORDER BY id ASC`);
+  } catch {
+    return [];
+  }
 }

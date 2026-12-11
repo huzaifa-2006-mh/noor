@@ -1,6 +1,4 @@
 import { NextResponse } from "next/server";
-import { mkdir, writeFile } from "fs/promises";
-import path from "path";
 import { getAdminSession } from "@/lib/auth";
 
 export async function POST(request: Request) {
@@ -14,7 +12,10 @@ export async function POST(request: Request) {
     const file = formData.get("file");
 
     if (!file || !(file instanceof File)) {
-      return NextResponse.json({ error: "No image file provided." }, { status: 400 });
+      return NextResponse.json(
+        { error: "No image file provided." },
+        { status: 400 }
+      );
     }
 
     if (!file.type.startsWith("image/")) {
@@ -32,19 +33,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const ext = path.extname(file.name) || ".png";
-    const safeBase = path
-      .basename(file.name, ext)
-      .toLowerCase()
-      .replace(/[^a-z0-9_-]+/g, "-")
-      .slice(0, 40);
-    const filename = `${Date.now()}-${safeBase || "upload"}${ext}`;
+    // Convert to base64 data URL — works on any serverless platform
+    const base64 = Buffer.from(bytes).toString("base64");
+    const dataUrl = `data:${file.type};base64,${base64}`;
 
-    const uploadDir = path.join(process.cwd(), "public", "uploads");
-    await mkdir(uploadDir, { recursive: true });
-    await writeFile(path.join(uploadDir, filename), Buffer.from(bytes));
-
-    return NextResponse.json({ url: `/uploads/${filename}` });
+    return NextResponse.json({ url: dataUrl });
   } catch (error) {
     console.error("POST /api/upload error:", error);
     return NextResponse.json(
