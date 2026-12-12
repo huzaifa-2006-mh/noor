@@ -1,10 +1,7 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { Mail, Phone, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
 import type { SiteSettingsRow } from "@/lib/data";
-import { useLang } from "./LangContext";
 
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597448281223";
 
@@ -18,7 +15,6 @@ function FacebookIcon({ className = "w-5 h-5" }: { className?: string }) {
 
 export default function Footer({ settings }: { settings: SiteSettingsRow }) {
   const waDigits = settings.whatsapp.replace(/[^0-9]/g, "");
-  const { tr } = useLang();
 
   return (
     <footer className="bg-emerald-950 text-emerald-50 border-t-4 border-amber-500/80 mt-auto">
@@ -33,13 +29,13 @@ export default function Footer({ settings }: { settings: SiteSettingsRow }) {
               </div>
               <div>
                 <h3 className="text-lg font-extrabold text-white">{settings.academy_name}</h3>
-                <p className="text-xs text-emerald-300 font-medium">نور القُرْآن أَكَادِيمِي</p>
+                <p className="text-xs text-emerald-300 font-medium">نُور القُرْآن أَكَادِيمِي</p>
               </div>
             </div>
             <p className="text-sm text-emerald-100/85 leading-relaxed">{settings.footer_about}</p>
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-300 bg-emerald-900/70 border border-emerald-800 px-3 py-1.5 rounded-full">
               <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>{tr("footer.specialists")}</span>
+              <span>Hifz • Nazra • Ahadis Specialists</span>
             </div>
             {/* Social icons */}
             <div className="flex items-center gap-3 pt-1">
@@ -56,33 +52,33 @@ export default function Footer({ settings }: { settings: SiteSettingsRow }) {
 
           {/* Programs */}
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-amber-300 mb-4">{tr("footer.programs")}</h4>
+            <h4 className="text-sm font-bold uppercase tracking-wider text-amber-300 mb-4">Quran &amp; Ahadis Programs</h4>
             <ul className="space-y-2.5 text-sm text-emerald-100/85">
-              <li><Link href="/courses/hifz" className="hover:text-white transition-colors">{tr("footer.hifz")}</Link></li>
-              <li><Link href="/courses/nazra" className="hover:text-white transition-colors">{tr("footer.nazra")}</Link></li>
-              <li><Link href="/courses#noorani-qaida" className="hover:text-white transition-colors">{tr("footer.qaida")}</Link></li>
-              <li><Link href="/courses#tajweed" className="hover:text-white transition-colors">{tr("footer.tajweed")}</Link></li>
-              <li><Link href="/tutors" className="hover:text-white transition-colors">{tr("footer.tutors")}</Link></li>
-              <li><Link href="/pricing" className="hover:text-white transition-colors">{tr("footer.pricing")}</Link></li>
+              <li><Link href="/courses/hifz" className="hover:text-white transition-colors">Online Hifz-ul-Quran (Kids)</Link></li>
+              <li><Link href="/courses/nazra" className="hover:text-white transition-colors">Nazra Quran Pak Reading</Link></li>
+              <li><Link href="/courses#noorani-qaida" className="hover:text-white transition-colors">Noorani Qaida Foundation</Link></li>
+              <li><Link href="/courses#tajweed" className="hover:text-white transition-colors">Tajweed, Translation &amp; Ahadis</Link></li>
+              <li><Link href="/tutors" className="hover:text-white transition-colors">Female &amp; Male Quran Teachers</Link></li>
+              <li><Link href="/pricing" className="hover:text-white transition-colors">Monthly Fee Plans (PKR)</Link></li>
             </ul>
           </div>
 
           {/* Books & Academy */}
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-amber-300 mb-4">{tr("footer.books")}</h4>
+            <h4 className="text-sm font-bold uppercase tracking-wider text-amber-300 mb-4">Books &amp; Academy</h4>
             <ul className="space-y-2.5 text-sm text-emerald-100/85">
-              <li><Link href="/products" className="hover:text-white transition-colors">{tr("footer.store")}</Link></li>
-              <li><Link href="/products?category=quran-pak" className="hover:text-white transition-colors">{tr("footer.hifz_quran")}</Link></li>
-              <li><Link href="/products?category=hadith-books" className="hover:text-white transition-colors">{tr("footer.bukhari")}</Link></li>
-              <li><Link href="/about" className="hover:text-white transition-colors">{tr("footer.about")}</Link></li>
-              <li><Link href="/contact" className="hover:text-white transition-colors">{tr("footer.trial")}</Link></li>
-              <li><Link href="/login" className="hover:text-amber-300 transition-colors">{tr("footer.admin")}</Link></li>
+              <li><Link href="/products" className="hover:text-white transition-colors">Quran Pak &amp; Hadith Store</Link></li>
+              <li><Link href="/products?category=quran-pak" className="hover:text-white transition-colors">15-Line Hifz Quran Pak</Link></li>
+              <li><Link href="/products?category=hadith-books" className="hover:text-white transition-colors">Sahih Bukhari &amp; Muslim Sets</Link></li>
+              <li><Link href="/about" className="hover:text-white transition-colors">About Our Academy</Link></li>
+              <li><Link href="/contact" className="hover:text-white transition-colors">Book 3-Day Free Trial</Link></li>
+              <li><Link href="/login" className="hover:text-amber-300 transition-colors">Admin Portal Login</Link></li>
             </ul>
           </div>
 
           {/* Contact */}
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-amber-300 mb-4">{tr("footer.contact")}</h4>
+            <h4 className="text-sm font-bold uppercase tracking-wider text-amber-300 mb-4">Contact &amp; Admissions</h4>
             <ul className="space-y-3 text-sm text-emerald-100/85">
               <li className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -105,7 +101,7 @@ export default function Footer({ settings }: { settings: SiteSettingsRow }) {
               <li className="flex items-start gap-2.5">
                 <FacebookIcon className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" className="hover:text-amber-300">
-                  {tr("footer.admissions_facebook")}
+                  Facebook: Noor Quran Academy
                 </a>
               </li>
             </ul>
@@ -114,13 +110,13 @@ export default function Footer({ settings }: { settings: SiteSettingsRow }) {
 
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-emerald-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-200/75">
-          <p>© {new Date().getFullYear()} {settings.academy_name}. {tr("footer.rights")}</p>
+          <p>© {new Date().getFullYear()} {settings.academy_name}. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <Link href="/privacy-policy" className="hover:text-white transition-colors">{tr("footer.privacy")}</Link>
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <span className="text-emerald-700">|</span>
-            <Link href="/terms" className="hover:text-white transition-colors">{tr("footer.terms")}</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">Terms &amp; Conditions</Link>
           </div>
-          <p>{tr("footer.tagline")}</p>
+          <p>Online Hifz-ul-Quran, Kids Nazra Reading, Ahadis &amp; Authentic Islamic Books.</p>
         </div>
       </div>
     </footer>

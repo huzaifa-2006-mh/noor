@@ -506,10 +506,10 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
-              Parent Voices Worldwide
+              Parent Voices — Pakistan
             </span>
             <h2 className="text-3xl font-extrabold text-emerald-950">
-              Loved by Muslim Parents Across the Globe
+              Loved by Muslim Parents Across Pakistan
             </h2>
           </div>
 
@@ -517,18 +517,18 @@ export default async function HomePage() {
             {[
               {
                 quote:
-                  "My 8-year-old son completed Noorani Qaida in four months and is now reading Surah Al-Baqarah in Nazra with remarkable Makharij. His teacher is patient and always punctual.",
-                parent: "Sister Fatima K. — Lahore / London",
+                  "Mere 8 saal ke bete ne 4 mahine mein Noorani Qaida mukammal ki aur ab Surah Al-Baqarah rozana parh raha hai. Ustad bahut sabr wale hain aur hamesha waqt par aate hain.",
+                parent: "Bhai Usman A. — Karachi, Pakistan",
               },
               {
                 quote:
-                  "The Rs. 7,000 Premium package with Hifz and Ahadis has been a blessing. My daughter memorized 7 Juz and now practices daily Sunnah duas and 40 Hadith with joy.",
-                parent: "Brother Tariq M. — Islamabad / Toronto",
+                  "Rs. 7,000 wala Premium package Hifz aur Ahadis ke sath bahut behtareen hai. Meri beti ne 7 Juz yaad kar liye aur roz Sunnah ki duaen aur 40 Hadith khushi se parhti hai.",
+                parent: "Bhai Tariq M. — Lahore, Pakistan",
               },
               {
                 quote:
-                  "Both my children attend Nazra classes online, and we also ordered the 15-Line Hifz Quran Pak and Sahih Al-Bukhari hardcover set from their store—exceptional print quality.",
-                parent: "Dr. Amina S. — Karachi / Chicago",
+                  "Mere dono bachche online Nazra classes mein hain aur humne 15-Line Hifz Quran Pak aur Sahih Al-Bukhari bhi order ki — printing aur quality bahut aali darje ki hai.",
+                parent: "Dr. Amina S. — Islamabad, Pakistan",
               },
             ].map((t) => (
               <div

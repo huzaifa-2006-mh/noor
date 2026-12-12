@@ -1,22 +1,17 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
-import { type Lang, tr as translate } from "@/lib/i18n";
 
-export type { Lang };
+export type Lang = "en" | "ur" | "ar";
 
 interface LangCtx {
   lang: Lang;
   setLang: (l: Lang) => void;
-  tr: (key: string) => string;
-  dir: "ltr" | "rtl";
 }
 
 const LangContext = createContext<LangCtx>({
   lang: "en",
   setLang: () => {},
-  tr: (k) => k,
-  dir: "ltr",
 });
 
 export function LangProvider({ children }: { children: React.ReactNode }) {
@@ -34,14 +29,9 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     try { localStorage.setItem("nqa_lang", l); } catch {}
   }, []);
 
-  const tr = useCallback((key: string) => translate(lang, key), [lang]);
-  const dir: "ltr" | "rtl" = lang === "en" ? "ltr" : "rtl";
-
   return (
-    <LangContext.Provider value={{ lang, setLang, tr, dir }}>
-      <div dir={dir} lang={lang} style={lang !== "en" ? { fontFamily: "'Noto Naskh Arabic', 'Amiri', serif" } : undefined}>
-        {children}
-      </div>
+    <LangContext.Provider value={{ lang, setLang }}>
+      {children}
     </LangContext.Provider>
   );
 }

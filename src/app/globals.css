@@ -25,6 +25,7 @@ body {
   background: #ffffff;
   color: #0f172a;
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  top: 0 !important;
 }
 
 .islamic-pattern-bg {
@@ -42,21 +43,19 @@ body {
   border-radius: 9999px;
 }
 
-/* ── Hide Netlify "Powered by Netlify" badge ───────────────────── */
-/* The badge is an <a> tag injected at the bottom-right corner      */
-a[href*="netlify.com"],
-[data-netlify-deploy-id],
-#netlify-badge,
-.netlify-badge,
+/* ── Netlify badge — multiple selectors to catch any version ── */
+[id^="netlify"],
 [class*="netlify-badge"],
-[id^="netlify-badge"] {
+[data-netlify-deploy-id] ~ *:last-child {
   display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  position: fixed !important;
-  width: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
-  opacity: 0 !important;
-  clip: rect(0,0,0,0) !important;
+}
+
+/* ── Google Translate bar — hidden via JS too but CSS as backup ── */
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-tooltip,
+.goog-te-gadget,
+.goog-text-highlight {
+  display: none !important;
 }
