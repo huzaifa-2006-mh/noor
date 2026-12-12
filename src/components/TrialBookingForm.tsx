@@ -2,14 +2,12 @@
 
 import React, { useState } from "react";
 import { CheckCircle2, Send, Sparkles } from "lucide-react";
-import { useLang } from "./LangContext";
 
 export default function TrialBookingForm({
-  defaultCourse = "Nazra Quran",
+  defaultCourse = "Nazra Quran for Kids",
 }: {
   defaultCourse?: string;
 }) {
-  const { t } = useLang();
   const [form, setForm] = useState({
     parent_name: "",
     student_name: "",
@@ -17,8 +15,8 @@ export default function TrialBookingForm({
     course: defaultCourse,
     email: "",
     whatsapp: "",
-    timezone: "Karachi / Pakistan (PKT)",
-    preferred_tutor: "Male Quran Teacher (Qari / Hafiz)",
+    timezone: "UK / Europe (GMT/BST)",
+    preferred_tutor: "Any Qualified Tutor",
     notes: "",
   });
   const [submitting, setSubmitting] = useState(false);
@@ -54,11 +52,16 @@ export default function TrialBookingForm({
         <div className="w-14 h-14 rounded-full bg-emerald-700 text-white flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-8 h-8" />
         </div>
-        <h3 className="text-2xl font-bold text-emerald-950">{t("form_success_title")}</h3>
+        <h3 className="text-2xl font-bold text-emerald-950">
+          JazakAllahu Khayran! Free Trial Requested
+        </h3>
         <p className="text-slate-700 max-w-md mx-auto">
-          {t("form_success_desc")}{" "}
-          <span className="font-semibold text-emerald-900">{form.student_name}</span>
-          {". "}{t("form_success_desc2")}
+          We have received the 3-day free trial registration for{" "}
+          <span className="font-semibold text-emerald-900">
+            {form.student_name}
+          </span>
+          . Our academic coordinator will message you on WhatsApp and email
+          within 2 hours to confirm your class schedule.
         </p>
         <button
           type="button"
@@ -76,7 +79,7 @@ export default function TrialBookingForm({
           }}
           className="inline-flex items-center gap-2 bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-full text-sm hover:bg-emerald-800 transition-colors"
         >
-          {t("form_another")}
+          Register Another Child
         </button>
       </div>
     );
@@ -94,7 +97,7 @@ export default function TrialBookingForm({
             No Credit Card Required
           </span>
           <h3 className="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-2">
-            {t("form_submit")}
+            Book Your 3-Day Free Quran Trial
           </h3>
         </div>
       </div>
@@ -108,45 +111,60 @@ export default function TrialBookingForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
-            {t("form_parent_name")} *
+            Parent / Guardian Name *
           </label>
-          <input type="text" required value={form.parent_name}
+          <input
+            type="text"
+            required
+            value={form.parent_name}
             onChange={(e) => setForm({ ...form, parent_name: e.target.value })}
             placeholder="e.g. Muhammad Usman"
-            className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white" />
+            className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
+          />
         </div>
         <div>
           <label className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
-            {t("form_student_name")} *
+            Child / Student Name *
           </label>
-          <input type="text" required value={form.student_name}
+          <input
+            type="text"
+            required
+            value={form.student_name}
             onChange={(e) => setForm({ ...form, student_name: e.target.value })}
             placeholder="e.g. Ayesha / Ibrahim"
-            className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white" />
+            className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
+          />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
-            {t("form_student_age")} *
+            Student Age *
           </label>
-          <input type="text" required value={form.student_age}
+          <input
+            type="text"
+            required
+            value={form.student_age}
             onChange={(e) => setForm({ ...form, student_age: e.target.value })}
-            placeholder="e.g. 7 سال"
-            className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white" />
+            placeholder="e.g. 7 years"
+            className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
+          />
         </div>
         <div>
           <label className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
-            {t("form_course")} *
+            Select Course *
           </label>
-          <select value={form.course} onChange={(e) => setForm({ ...form, course: e.target.value })}
-            className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white">
-            <option>Hifz-ul-Quran</option>
-            <option>Nazra Quran</option>
-            <option>Noorani Qaida</option>
-            <option>Tajweed &amp; Ahadis</option>
-            <option>Premium (Hifz + Nazra + Ahadis)</option>
+          <select
+            value={form.course}
+            onChange={(e) => setForm({ ...form, course: e.target.value })}
+            className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
+          >
+            <option>Hifz-ul-Quran for Kids</option>
+            <option>Nazra Quran for Kids</option>
+            <option>Noorani Qaida Foundation</option>
+            <option>Tajweed &amp; Translation</option>
+            <option>Premium (Hifz / Nazra + Ahadis Studies)</option>
           </select>
         </div>
       </div>
@@ -154,55 +172,90 @@ export default function TrialBookingForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
-            {t("form_email")} *
+            Email Address *
           </label>
-          <input type="email" required value={form.email}
+          <input
+            type="email"
+            required
+            value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             placeholder="parent@example.com"
-            className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white" />
+            className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
+          />
         </div>
         <div>
           <label className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
-            {t("form_whatsapp")} *
+            WhatsApp / Phone Number *
           </label>
-          <input type="text" required value={form.whatsapp}
+          <input
+            type="text"
+            required
+            value={form.whatsapp}
             onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
             placeholder="+92 334 1271463"
-            className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white" />
+            className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+            Your Timezone *
+          </label>
+          <select
+            value={form.timezone}
+            onChange={(e) => setForm({ ...form, timezone: e.target.value })}
+            className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
+          >
+            <option>UK / Europe (GMT/BST)</option>
+            <option>USA / Canada Eastern (EST/EDT)</option>
+            <option>USA / Canada Central &amp; Pacific</option>
+            <option>Australia / New Zealand (AEST)</option>
+            <option>Middle East / UAE / Saudi Arabia</option>
+            <option>Pakistan / South Asia (PKT)</option>
+          </select>
+        </div>
+        <div>
+          <label className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+            Preferred Tutor
+          </label>
+          <select
+            value={form.preferred_tutor}
+            onChange={(e) =>
+              setForm({ ...form, preferred_tutor: e.target.value })
+            }
+            className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
+          >
+            <option>Any Qualified Tutor</option>
+            <option>Female Quran Teacher (Alimah / Hafizah)</option>
+            <option>Male Quran Teacher (Qari / Hafiz)</option>
+          </select>
         </div>
       </div>
 
       <div>
         <label className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
-          {t("form_timezone")} *
+          Notes (Child&apos;s Reading Level / Preferred Days)
         </label>
-        <select value={form.timezone} onChange={(e) => setForm({ ...form, timezone: e.target.value })}
-          className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white">
-          <option>Karachi / Pakistan (PKT)</option>
-          <option>Lahore / Punjab (PKT)</option>
-          <option>Islamabad / Rawalpindi (PKT)</option>
-          <option>Peshawar / KPK (PKT)</option>
-          <option>Quetta / Balochistan (PKT)</option>
-          <option>Multan / Faisalabad (PKT)</option>
-          <option>Hyderabad / Sindh (PKT)</option>
-          <option>Other City in Pakistan</option>
-        </select>
-      </div>
-
-      <div>
-        <label className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
-          {t("form_notes")}
-        </label>
-        <textarea rows={3} value={form.notes}
+        <textarea
+          rows={3}
+          value={form.notes}
           onChange={(e) => setForm({ ...form, notes: e.target.value })}
-          placeholder="قاعدہ، ناظرہ یا حفظ کی موجودہ ترقی شیئر کریں..."
-          className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white" />
+          placeholder="Share any previous Qaida, Nazra, or Hifz progress..."
+          className="w-full rounded-xl border border-emerald-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
+        />
       </div>
 
-      <button type="submit" disabled={submitting}
-        className="w-full inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold py-3.5 px-6 rounded-xl shadow-sm transition-all text-sm cursor-pointer">
+      <button
+        type="submit"
+        disabled={submitting}
+        className="w-full inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold py-3.5 px-6 rounded-xl shadow-sm transition-all text-sm cursor-pointer"
+      >
         <Send className="w-4 h-4" />
-        <span>{submitting ? t("form_submitting") : t("form_submit")}</span>
+        <span>
+          {submitting ? "Submitting Request..." : "Start 3-Day Free Trial"}
+        </span>
       </button>
     </form>
   );

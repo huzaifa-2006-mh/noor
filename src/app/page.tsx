@@ -43,23 +43,22 @@ export default async function HomePage() {
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-900 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                <span>Karachi Offline · Pakistan Online · Certificate Awarded</span>
+                <span>Pakistan, UK, USA, Canada &amp; Global Online Campus</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-extrabold text-emerald-950 leading-[1.12] tracking-tight">
-                Karachi Aur Pakistan Mein{" "}
+                Nurturing Young Hearts With{" "}
                 <span className="text-emerald-700">Hifz</span>,{" "}
                 <span className="text-emerald-700">Nazra</span> &amp;{" "}
-                <span className="text-emerald-700">Ahadis</span> Ki Taleem
+                <span className="text-emerald-700">Ahadis</span>
               </h1>
 
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-                Noor Quran Academy mein bacho ko ون آن ون Hifz-ul-Quran, Nazra
-                Quran aur Ahadis ki classes di jati hain. Karachi mein offline
-                aur poore Pakistan mein online. Har course mukammal karne par
-                baaqaida <strong>Certificate</strong> diya jata hai. Sirf
-                certified male Qari aur Huffaz ustaad — Rs. 2,000/month se
-                shuru.
+                At {settings.academy_name}, children learn to recite the Holy
+                Quran Pak with authentic Tajweed, memorize the Book of Allah
+                through structured Hifz-ul-Quran, and build Prophetic character
+                through our Ahadis Studies—all in calm 1-on-1 live classes from
+                Rs. 2,000/month.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -81,16 +80,28 @@ export default async function HomePage() {
 
               <div className="grid grid-cols-3 gap-4 pt-5 border-t border-emerald-100">
                 <div>
-                  <p className="text-2xl font-extrabold text-emerald-900">1-on-1</p>
-                  <p className="text-xs font-medium text-slate-600">Male Certified Tutors</p>
+                  <p className="text-2xl font-extrabold text-emerald-900">
+                    1-on-1
+                  </p>
+                  <p className="text-xs font-medium text-slate-600">
+                    Live Male &amp; Female Tutors
+                  </p>
                 </div>
                 <div>
-                  <p className="text-2xl font-extrabold text-emerald-900">Rs. 2,000</p>
-                  <p className="text-xs font-medium text-slate-600">Monthly Plans Start From</p>
+                  <p className="text-2xl font-extrabold text-emerald-900">
+                    Rs. 2,000
+                  </p>
+                  <p className="text-xs font-medium text-slate-600">
+                    Monthly Plans Start From
+                  </p>
                 </div>
                 <div>
-                  <p className="text-2xl font-extrabold text-emerald-900">Certificate</p>
-                  <p className="text-xs font-medium text-slate-600">Awarded on Completion</p>
+                  <p className="text-2xl font-extrabold text-emerald-900">
+                    3 Days
+                  </p>
+                  <p className="text-xs font-medium text-slate-600">
+                    Free Trial Evaluation
+                  </p>
                 </div>
               </div>
             </div>
@@ -333,18 +344,18 @@ export default async function HomePage() {
                 {[
                   {
                     icon: ShieldCheck,
-                    title: "Vetted Male Tutors Only",
-                    desc: "Background-checked Hafiz and Qari instructors fluent in Urdu and Arabic — no female staff.",
+                    title: "Vetted Male & Female Tutors",
+                    desc: "Background-checked Hafiz, Qari, and Alimah instructors fluent in English and Urdu.",
                   },
                   {
                     icon: Clock,
-                    title: "Karachi Offline & Pakistan Online",
-                    desc: "In-person classes in Karachi and online classes for all Pakistani cities.",
+                    title: "Flexible Rescheduling",
+                    desc: "Adjust class times smoothly around school exams, family travel, and Ramadan.",
                   },
                   {
                     icon: GraduationCap,
-                    title: "Certificate on Completion",
-                    desc: "Every student receives an official Noor Quran Academy completion certificate signed by the principal.",
+                    title: "Structured Ijazah Standards",
+                    desc: "Curriculum supervised by senior Qaris ensuring authentic Tajweed rules.",
                   },
                   {
                     icon: Users,
@@ -393,12 +404,12 @@ export default async function HomePage() {
               {
                 step: "02",
                 title: "Attend 3 Free Trial Classes",
-                body: "Meet your assigned certified male teacher in a live 1-on-1 session to test teaching warmth and pronunciation clarity — online or offline in Karachi.",
+                body: "Meet your assigned male or female teacher in a live 1-on-1 session to test teaching warmth and pronunciation clarity.",
               },
               {
                 step: "03",
-                title: "Enroll & Earn Certificate",
-                body: "Choose Rs. 2,000, Rs. 5,000, or Rs. 7,000 (with Ahadis) plan. On course completion, receive your official Noor Quran Academy certificate.",
+                title: "Pick Basic, Standard or Premium",
+                body: "Choose Rs. 2,000, Rs. 5,000, or Rs. 7,000 (with Ahadis) and track monthly progress milestones.",
               },
             ].map((s) => (
               <div
@@ -507,17 +518,17 @@ export default async function HomePage() {
               {
                 quote:
                   "My 8-year-old son completed Noorani Qaida in four months and is now reading Surah Al-Baqarah in Nazra with remarkable Makharij. His teacher is patient and always punctual.",
-                parent: "Sister Fatima K. — Lahore / London",
+                parent: "Sister Fatima K. — Lahore / Pakistan",
               },
               {
                 quote:
                   "The Rs. 7,000 Premium package with Hifz and Ahadis has been a blessing. My daughter memorized 7 Juz and now practices daily Sunnah duas and 40 Hadith with joy.",
-                parent: "Brother Tariq M. — Islamabad / Toronto",
+                parent: "Brother Tariq M. — Islamabad / Pakistan",
               },
               {
                 quote:
                   "Both my children attend Nazra classes online, and we also ordered the 15-Line Hifz Quran Pak and Sahih Al-Bukhari hardcover set from their store—exceptional print quality.",
-                parent: "Dr. Amina S. — Karachi / Chicago",
+                parent: "Dr. Amina S. — Karachi / Pakistan",
               },
             ].map((t) => (
               <div
@@ -550,9 +561,8 @@ export default async function HomePage() {
                 Ready to Start Your Child&apos;s Hifz, Nazra &amp; Ahadis Classes?
               </h2>
               <p className="text-emerald-100/90 text-sm sm:text-base">
-                Book three complimentary one-on-one trial lessons today in
-                Karachi (offline) or anywhere in Pakistan (online). Contact us
-                on WhatsApp ({settings.whatsapp}).
+                Book three complimentary one-on-one trial lessons today or
+                contact us on WhatsApp ({settings.whatsapp}).
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
