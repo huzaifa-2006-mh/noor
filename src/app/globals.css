@@ -42,49 +42,21 @@ body {
   border-radius: 9999px;
 }
 
-/* Hide the Netlify "Powered by Netlify" badge completely */
+/* ── Hide Netlify "Powered by Netlify" badge ───────────────────── */
+/* The badge is an <a> tag injected at the bottom-right corner      */
+a[href*="netlify.com"],
 [data-netlify-deploy-id],
 #netlify-badge,
 .netlify-badge,
-.netlify-badge-wrapper,
-#netlify-identity-widget,
-.netlify-identity-button,
-[class*="netlify-identity"],
 [class*="netlify-badge"],
-[id^="netlify"],
-a[href*="netlify.com"],
-iframe[src*="netlify"],
-img[src*="netlify"] {
+[id^="netlify-badge"] {
   display: none !important;
   visibility: hidden !important;
-  opacity: 0 !important;
   pointer-events: none !important;
-  position: absolute !important;
+  position: fixed !important;
   width: 0 !important;
   height: 0 !important;
   overflow: hidden !important;
-}
-
-/* Hide Google Translate toolbar and injected UI (we use our own switcher) */
-.goog-te-banner-frame,
-.goog-te-balloon-frame,
-#goog-gt-tt,
-.goog-tooltip,
-.goog-tooltip:hover,
-.goog-text-highlight,
-.goog-te-gadget,
-#google_translate_element,
-iframe.goog-te-menu-frame.skiptranslate {
-  display: none !important;
-}
-
-body {
-  top: 0 !important;
-  position: static !important;
-}
-
-/* Keep Google-translated page readable for RTL languages */
-body.translated-ur,
-body.translated-ar {
-  line-height: 1.9;
+  opacity: 0 !important;
+  clip: rect(0,0,0,0) !important;
 }

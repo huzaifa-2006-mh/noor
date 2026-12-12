@@ -3,7 +3,6 @@ import { MessageCircle } from "lucide-react";
 import { getSiteSettings } from "@/lib/data";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import GoogleTranslate from "./GoogleTranslate";
 
 export default async function SiteShell({
   children,
@@ -15,8 +14,6 @@ export default async function SiteShell({
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      {/* Google Translate hidden element (whole-site translation) */}
-      <GoogleTranslate />
       <Navbar settings={settings} />
       <main className="flex-1">{children}</main>
       <Footer settings={settings} />
