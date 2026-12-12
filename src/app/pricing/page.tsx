@@ -32,10 +32,11 @@ const PLANS = [
     popular: false,
     features: [
       "Noorani Qaida & Nazra Quran Starter track",
-      "Dedicated male or female certified tutor",
+      "Dedicated certified male tutor (Qari / Hafiz)",
       "Basic Arabic letters & Makharij correction",
       "Monthly progress update for parents",
       "3-day free trial included before billing",
+      "Completion certificate awarded on finishing",
     ],
   },
   {
@@ -51,6 +52,7 @@ const PLANS = [
       "Interactive screen-shared Mushaf & Qaida",
       "15% sibling discount for 2nd & 3rd child",
       "3-day free trial included before billing",
+      "Completion certificate awarded on finishing",
     ],
   },
   {
@@ -66,7 +68,8 @@ const PLANS = [
       "Ahadis Classes (40 Hadith Nawawi & Riyad-us-Saliheen)",
       "Fluent Nazra & Advanced Tajweed supervision",
       "Senior Qari Juz-by-Juz tests & monthly report",
-      "Priority timezone slot & 3-day free trial",
+      "Priority slot & 3-day free trial included",
+      "Completion certificate awarded on finishing",
     ],
   },
 ];

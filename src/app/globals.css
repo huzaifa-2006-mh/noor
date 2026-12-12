@@ -27,6 +27,15 @@ body {
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
+/* Urdu / Arabic RTL font */
+[dir="rtl"],
+.font-urdu {
+  font-family: var(--font-nastaliq), var(--font-amiri), "Noto Nastaliq Urdu",
+    "Scheherazade New", serif;
+  line-height: 2;
+  letter-spacing: 0;
+}
+
 .islamic-pattern-bg {
   background-color: #f4fbf7;
   background-image: radial-gradient(rgba(4, 78, 59, 0.06) 1.25px, transparent 1.25px),
@@ -40,4 +49,17 @@ body {
   width: 64px;
   background: linear-gradient(90deg, #065f46, #c89b3c, #065f46);
   border-radius: 9999px;
+}
+
+/* ─── Hide Netlify "Powered by Netlify" badge ─────────────────── */
+[data-netlify-deploy-id],
+#netlify-identity-widget,
+.netlify-identity-button,
+[class*="netlify-identity"],
+div[style*="netlify"],
+a[href*="netlify.com"][style] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }

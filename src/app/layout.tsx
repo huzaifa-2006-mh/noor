@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Amiri } from "next/font/google";
+import { Plus_Jakarta_Sans, Amiri, Noto_Nastaliq_Urdu } from "next/font/google";
 import "./globals.css";
+import { LangProvider } from "@/components/LangContext";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -14,10 +15,16 @@ const amiri = Amiri({
   weight: ["400", "700"],
 });
 
+const nastaliq = Noto_Nastaliq_Urdu({
+  variable: "--font-nastaliq",
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+});
+
 export const metadata: Metadata = {
-  title: "Noor Quran Academy | Online Hifz & Nazra Quran Classes for Kids",
+  title: "Noor Quran Academy | Online Hifz & Nazra Quran Classes — Pakistan & Karachi",
   description:
-    "Live 1-on-1 online Hifz-ul-Quran and Nazra Quran classes for children with certified male & female tutors, plus authentic Quran Pak & Hadith books.",
+    "1-on-1 Hifz-ul-Quran, Nazra Quran, and Ahadis classes in Karachi (offline) and all Pakistan (online). Completion certificates awarded. Male certified tutors.",
 };
 
 export default function RootLayout({
@@ -28,10 +35,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${amiri.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${amiri.variable} ${nastaliq.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-slate-900">
-        {children}
+        <LangProvider>{children}</LangProvider>
       </body>
     </html>
   );
