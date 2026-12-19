@@ -67,7 +67,7 @@ const DEFAULT_SETTINGS: SiteSettingsRow = {
   id: 1,
   academy_name: "Noor Quran Academy",
   tagline: "Illuminating Young Hearts with Hifz, Nazra & Ahadis",
-  email: "huzaifamm70@gmail.com",
+  email: "aliyanirfan120@gmail.com",
   phone: "+92 334 1271463",
   whatsapp: "+92 334 1271463",
   address: "Global Online Campus — Pakistan, UK, USA, Canada & Australia",
